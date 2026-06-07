@@ -1,16 +1,19 @@
-/**
- * router/index.ts
- *
- * Automatic routes for `./src/pages/*.vue`
- */
-
-// Composables
-import { createRouter, createWebHistory } from 'vue-router/auto'
-import { routes } from 'vue-router/auto-routes'
+import { createRouter, createWebHistory } from 'vue-router'
+import RocketDetail from '@/pages/rockets/[id].vue'
+import RocketList from '@/pages/index.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  routes,
+  routes: [
+    {
+      component: RocketList,
+      path: '/',
+    },
+    {
+      component: RocketDetail,
+      path: '/rockets/:id',
+    },
+  ],
 })
 
 // Workaround for https://github.com/vitejs/vite/issues/11804
